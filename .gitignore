@@ -1,0 +1,16 @@
+# Java 编译产物
+target/
+*.class
+
+# Vue 依赖和构建产物
+node_modules/
+dist/
+
+# IDEA 本机配置
+.idea/
+*.iml
+
+# 本机环境变量
+.env
+.env.*
+!.env.example
