@@ -16,7 +16,7 @@
       </div>
       <el-table tooltip-effect="dark myEff" :data="data.tableData" stripe>
         <el-table-column prop="name" label="名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="img" label="图片">
+        <el-table-column prop="img" label="图片" width="140">
           <template #default="scope">
             <el-image :src="scope.row.img" :preview-src-list="[scope.row.img]" :preview-teleported = true style="width: 120px; height: 120px"></el-image>
           </template>
@@ -31,6 +31,19 @@
         <el-table-column prop="store" label="库存"></el-table-column>
         <el-table-column prop="categoryName" label="分类名称"></el-table-column>
         <el-table-column prop="status" label="上架状态"></el-table-column>
+        <el-table-column prop="recommend" label="推荐状态">
+          <template #default="scope">
+            <el-switch
+              @change="updateRecommend(scope.row)"
+              v-model="scope.row.recommend"
+              style="--el-switch-on-color: #13ce66;"
+              active-text="是"
+              active-value="是"
+              inactive-text="否"
+              inactive-value="否"
+            />
+          </template>
+        </el-table-column>
         <el-table-column prop="views" label="浏览量"></el-table-column>
         <el-table-column prop="saleCount" label="销量"></el-table-column>
         <el-table-column prop="time" label="创建时间"></el-table-column>
@@ -77,6 +90,12 @@
           <el-radio-group v-model="data.form.status">
             <el-radio-button label="上架" value="上架"></el-radio-button>
             <el-radio-button label="下架" value="下架"></el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item prop="recommend" label="推荐状态">
+          <el-radio-group v-model="data.form.recommend">
+            <el-radio-button label="是" value="是"></el-radio-button>
+            <el-radio-button label="否" value="否"></el-radio-button>
           </el-radio-group>
         </el-form-item>
         <el-form-item prop="content" label="详情">
@@ -127,9 +146,10 @@ import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
 const uploadUrl = import.meta.env.VITE_BASE_URL + '/files/upload'
 
 const formRef = ref()
+const value = ref('是')
 const data = reactive({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 4,
   total: 0,
   formVisible: false,
   form: {},
@@ -204,7 +224,7 @@ load()
 
 // 新增
 const handleAdd = () => {
-  data.form = { status: "上架", price: 0}
+  data.form = { status: "上架", price: 0, recommend: "否"}
   data.formVisible = true
 }
 
@@ -230,6 +250,19 @@ const add = () => {
 // 编辑保存
 const update = () => {
   request.put('/goods/update', data.form).then(res => {
+    if (res.code === '200') {
+      load()
+      ElMessage.success('操作成功')
+      data.formVisible = false
+    } else {
+      ElMessage.error(res.msg)
+    }
+  })
+}
+
+// 编辑保存
+const updateRecommend = (row) => {
+  request.put('/goods/update', row).then(res => {
     if (res.code === '200') {
       load()
       ElMessage.success('操作成功')

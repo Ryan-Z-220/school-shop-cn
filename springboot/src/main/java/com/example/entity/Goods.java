@@ -30,6 +30,8 @@ public class Goods {
     /**创建时间 */
     private String time;
 
+    private String recommend;
+
     public String getCategoryName() {
         return categoryName;
     }
@@ -132,5 +134,13 @@ public class Goods {
 
     public void setTime(String time) {
         this.time = time;
+    }
+
+    public String getRecommend() {
+        return recommend;
+    }
+
+    public void setRecommend(String recommend) {
+        this.recommend = recommend;
     }
 }
