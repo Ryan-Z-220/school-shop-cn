@@ -84,7 +84,6 @@
       </div>
       <!-- 第三行结束-->
     </div>
-    <Footer />
   </div>
 </template>
 
@@ -93,7 +92,6 @@
   import request from "@/utils/request";
   import router from "@/router";
   import {ElMessage} from "element-plus";
-  import Footer from "@/components/Footer.vue";
 
   const data = reactive({
     carouselList: [],
