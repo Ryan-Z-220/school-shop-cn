@@ -1,5 +1,5 @@
 <template>
-  <div class="front-container" style="width: 50%;">
+  <div class="front-container" style="width: 60%;">
     <div class="card" style="padding: 20px; display: flex; grid-gap: 20px; margin-bottom: 10px;">
       <img :src="data.goods.img" alt="" style="width: 300px; height: 300px;">
       <div style="flex: 1;">
@@ -7,7 +7,10 @@
         <div style="display: flex; align-items: center; margin-bottom: 10px;">
           <div style="flex: 1; font-size: 20px; font-weight: bold;">
             <el-tag v-if="data.goods.recommend === '是'" type="danger">推荐</el-tag> {{ data.goods.name }}</div>
-          <div style="width: fit-content; cursor: pointer; color: #666">
+          <div style="width: 80px; cursor: pointer; color: orange" @click="removeCollect" v-if="data.userCollect?.id">
+            <el-icon style="position: relative; top: 2px;" size="18"><StarFilled /></el-icon> 已收藏
+          </div>
+          <div style="width: 80px; cursor: pointer; color: #666" @click="addCollect" v-if="!(data.userCollect?.id)">
             <el-icon style="position: relative; top: 2px;" size="18"><Star /></el-icon> 收藏
           </div>
         </div>
@@ -51,11 +54,13 @@
   import {ElMessage} from "element-plus";
 
   const data = reactive({
+    user: JSON.parse(localStorage.getItem('system-user') || '{}'),
     id: router.currentRoute.value.query.id,
     goods: {},
     num: 1,
     current: "商品详情",
     commentList: [],
+    userCollect: {},
   })
 
   const load = () =>{
@@ -65,8 +70,49 @@
   }
   load()
 
+  const loadCollect = () => {
+    request.get('/collect/selectAll', {
+      params:{
+        goodsId: data.id,
+        userId: data.user.id
+      }
+    }).then(res => {
+      if (res.data?.length > 0) {
+        data.userCollect = res.data[0]
+      } else {
+        data.userCollect = {}
+      }
+    })
+  }
+  loadCollect()
+
   const changeTab = (tabName) => {
     data.current = tabName
+  }
+
+  const addCollect = () => {
+    request.post('/collect/add', {
+      goodsId: data.id,
+      userId: data.user.id
+    }).then(res => {
+      if (res.code === '200') {
+        loadCollect(),
+        ElMessage.success('收藏成功')
+      } else {
+        ElMessage.error(res.msg)
+      }
+    })
+  }
+
+  const removeCollect = () => {
+    request.delete('/collect/delete/' + data.userCollect.id).then(res => {
+      if (res.code === '200') {
+        loadCollect(),
+        ElMessage.success('取消收藏成功')
+      } else {
+        ElMessage.error(res.msg)
+      }
+    })
   }
 </script>
 

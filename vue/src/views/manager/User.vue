@@ -13,7 +13,6 @@
 
       <div>
         <el-table :data="data.tableData" stripe style="width: 100%">
-          <el-table-column prop="id" label="Id" />
           <el-table-column prop="username" label="Account" />
           <el-table-column prop="name" label="User name" />
           <el-table-column prop="avatar" label="Avatar">
