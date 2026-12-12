@@ -46,6 +46,10 @@
               <el-icon><Document /></el-icon>
               <span>收藏信息</span>
             </el-menu-item>
+            <el-menu-item index="/manager/recharge">
+              <el-icon><Document /></el-icon>
+              <span>用户充值信息</span>
+            </el-menu-item>
           </el-sub-menu>
           <el-sub-menu index="user">
             <template #title>

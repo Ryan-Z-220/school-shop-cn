@@ -28,6 +28,7 @@
             <el-dropdown-menu>
               <el-dropdown-item @click.native = "person">个人页面</el-dropdown-item>
               <el-dropdown-item @click.native = "userCollect">个人收藏</el-dropdown-item>
+              <el-dropdown-item @click.native = "userRecharge">个人充值</el-dropdown-item>
               <el-dropdown-item @click.native = "password">修改密码</el-dropdown-item>
               <el-dropdown-item @click.native = "logout">退出登录</el-dropdown-item>
             </el-dropdown-menu>
@@ -79,6 +80,10 @@
 
   const userCollect = () => {
     router.push('/front/userCollect')
+  }
+
+  const userRecharge = () => {
+    router.push('/front/userRecharge')
   }
 
   const search = () => {
