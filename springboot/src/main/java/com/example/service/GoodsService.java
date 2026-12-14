@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.example.entity.Account;
 import com.example.entity.Goods;
 import com.example.exception.CustomException;
+import com.example.mapper.CartMapper;
 import com.example.mapper.GoodsMapper;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -22,6 +23,8 @@ public class GoodsService {
 
     @Resource
     private GoodsMapper goodsMapper;
+    @Resource
+    private CartMapper cartMapper;
 
     /**
      * 新增
@@ -39,6 +42,8 @@ public class GoodsService {
      */
     public void deleteById(Integer id) {
         goodsMapper.deleteById(id);
+        // 关联删除购物车信息
+        cartMapper.deleteByGoodsId(id);
     }
 
     /**
@@ -46,6 +51,10 @@ public class GoodsService {
      */
     public void updateById(Goods goods) {
         goodsMapper.updateById(goods);
+        if (goods.getStatus().equals("下架")) {
+            // 关联删除购物车下架商品信息
+            cartMapper.deleteByGoodsId(goods.getId());
+        }
     }
 
     /**

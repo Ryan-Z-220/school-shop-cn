@@ -57,7 +57,8 @@
         pageNum: data.pageNum,
         pageSize: data.pageSize,
         name: data.name,
-        categoryId: data.categoryId
+        categoryId: data.categoryId,
+        status: '上架'
       }
     }).then(res => {
       data.tableData = res.data?.list

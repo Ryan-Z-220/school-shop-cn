@@ -24,7 +24,7 @@
         <div style="padding: 10px; border-radius: 5px; background-color: #e8e4e4; margin-bottom: 10px;">{{ data.goods.description }}</div>
         <div>
           <el-input-number style="width: 150px; height: 40px;" :min="1" v-model="data.num"></el-input-number>
-          <el-button style="height: 40px; margin-left: 10px;" type="danger">加入购物车</el-button>
+          <el-button @click="addCart" style="height: 40px; margin-left: 10px;" type="danger">加入购物车</el-button>
           <el-button style="height: 40px; margin-left: 10px;" type="danger">立即购买</el-button>
         </div>
         <div style="font-size: 10px; margin-top: 10px;">某某某声明...</div>
@@ -109,6 +109,21 @@
       if (res.code === '200') {
         loadCollect(),
         ElMessage.success('取消收藏成功')
+      } else {
+        ElMessage.error(res.msg)
+      }
+    })
+  }
+
+  const addCart = () =>{
+    request.post('/cart/add', {
+      goodsId: data.id,
+      userId: data.user.id,
+      num: data.num,
+    }).then(res => {
+      if (res.code === '200') {
+        loadCollect(),
+        ElMessage.success('加入购物车成功')
       } else {
         ElMessage.error(res.msg)
       }
