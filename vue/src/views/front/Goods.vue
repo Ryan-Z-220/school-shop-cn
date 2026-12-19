@@ -4,7 +4,7 @@
       <div style="flex: 1; display: flex; align-items: center; grid-gap: 10px;">
         <div :class="{'active': null === data.categoryId}" @click="loadByCategory(null)" style="font-size:16px; cursor: pointer; padding-bottom: 5px;">全部</div>
         <div :class="{'active': item.id === data.categoryId}" @click="loadByCategory(item.id)"
-            style="font-size:15px; cursor: pointer; padding-bottom: 5px;"
+            style="font-size:14px; cursor: pointer; padding-bottom: 5px;"
             v-for="item in data.categoryList" :key="item.id">{{ item.name }}</div>
       </div>
       <div>
